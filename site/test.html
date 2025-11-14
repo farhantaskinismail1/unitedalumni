@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Notice</title>
+    <style>
+        /* ====================================
+           CSS: noticeWrapper কে কেন্দ্রে আনার জন্য 
+           ==================================== */
+
+        /* 1. Reset/Basic Styles */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 2. Outer Section: পুরো ভিউপোর্ট হাইট এবং Flexbox দ্বারা Center করা */
+        section#notice {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100vh;
+            /* ডিসপ্লের সম্পূর্ণ উচ্চতা */
+
+            /* Background Image (আপনার পাথ অনুযায়ী পরিবর্তন করুন) */
+            background: url('../image/bg.jpg');
+            object-fit: cover;
+            background-size: cover;
+            background-position: center bottom 95%;
+            z-index: 2;
+            position: relative;
+
+            /* **Flexbox ব্যবহার করে ভেতরের এলিমেন্টকে কেন্দ্রে আনা** */
+            display: flex;
+            justify-content: center;
+            /* আনুভূমিকভাবে মাঝখানে */
+            align-items: center;
+            /* উলম্বভাবে মাঝখানে */
+        }
+
+        /* 3. noticeWrapper: যা কেন্দ্রে থাকবে */
+        .noticeWrapper {
+            /* প্যারেন্ট এটিকে কেন্দ্র করবে, তাই এখানে margin: auto বা flex-center অপ্রয়োজনীয় */
+            text-align: center;
+            /* ভেতরের টেক্সট এবং অন্যান্য ইনলাইন এলিমেন্টকে সেন্টার করা */
+            width: 90%;
+            max-width: 800px;
+            /* অতিরিক্ত চওড়া হওয়া আটকানো */
+            padding: 20px;
+            box-sizing: border-box;
+
+            /* ডিসপ্লেতে বোঝার সুবিধার জন্য একটি হালকা ব্যাকগ্রাউন্ড দেওয়া হলো */
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 4. ভেতরের এলিমেন্টগুলির স্টাইল (আপনি চাইলে পরিবর্তন করতে পারেন) */
+        .noticeText .headline {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .noticeSpan {
+            color: darkred;
+        }
+
+        .noticeHead {
+            color: green;
+        }
+
+        .firstLine,
+        .secondLine {
+            margin: 10px 0;
+            font-size: 2.5em;
+            color: #333;
+        }
+
+        .secSpan {
+            display: block;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .regBtn {
+            background-color: #007bff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .regBtn a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .regBtn:hover {
+            background-color: #0056b3;
+        }
+
+        .listShow {
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .listShow a {
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="notice">
+        <div class="noticeWrapper">
+            <div class="noticeText">
+                <div class="headline">
+                    <span class="noticeSpan">Notice : </span>
+                    <marquee class="noticeHead" direction="left">নিবন্ধনের শেষ সময় : DD/MM/YYYY</marquee>
+                </div>
+                <h1 class="firstLine">
+                    <img src="icon/sparkles.svg" alt="" srcset=""> মেতে উঠি উৎসবে
+                </h1>
+                <h1 class="secondLine">
+                    ফিরে যাই শৈশবে <img src="icon/sparkles.svg" alt="" srcset="">
+                </h1>
+                <span class="secSpan">
+                    প্রাক্তন শিক্ষার্থীদের গর্ব, অর্জন আর স্মৃতিকে আমরা একসাথে উদযাপন করি ।
+                </span>
+                <button class="regBtn">
+                    <a href="site/registration.html">যোগ দিন </a>
+                    <img src="icon/add.svg" alt="add">
+                </button>
+                <div class="listShow">
+                    <span>রেজিস্ট্রেশন লিস্ট দেখুন 👉 </span>
+                    <a href="site/approved.html">Click Here</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>
